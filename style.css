@@ -1,0 +1,100 @@
+/* Base page styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #000;
+    color: #fff;
+    text-align: center;
+
+    /* Better star background */
+    background-image:
+        radial-gradient(#6a00ff 1px, transparent 1px),
+        radial-gradient(#6a00ff 1px, transparent 1px);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+}
+
+/* Neon text */
+.neon {
+    color: #c77dff;
+    text-shadow: 0 0 10px #9d4edd, 0 0 20px #7b2cbf;
+}
+
+.neon-small {
+    color: #c77dff;
+    text-shadow: 0 0 6px #9d4edd, 0 0 12px #7b2cbf;
+}
+
+/* Header */
+header {
+    padding: 40px 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border-bottom: 2px solid #4a148c;
+}
+
+.subtitle {
+    color: #bbb;
+    margin-top: -10px;
+}
+
+/* Section boxes */
+section {
+    margin: 40px auto;
+    padding: 20px;
+    width: 90%;
+    max-width: 700px;
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(106, 0, 255, 0.4);
+}
+
+/* Follow Me Section */
+.social-link {
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+.social-link .icon {
+    margin-right: 8px;
+}
+
+.social-link a {
+    color: #bb86fc;
+    text-decoration: none;
+}
+
+.social-link a:hover {
+    text-shadow: 0 0 10px #c77dff;
+}
+
+/* Rookie Section */
+.character {
+    margin-top: 25px;
+}
+
+.character h3 {
+    margin-bottom: 10px;
+}
+
+.character p {
+    color: #ddd;
+    line-height: 1.6;
+}
+
+/* Character images */
+.char-img {
+    width: 80%;
+    max-width: 300px;
+    border-radius: 12px;
+    margin: 10px 0;
+    box-shadow: 0 0 15px #7b2cbf;
+}
+
+/* Game Section */
+.game canvas {
+    background: #111;
+    border: 2px solid #7b2cbf;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #9d4edd;
+}

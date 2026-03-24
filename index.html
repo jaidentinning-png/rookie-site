@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaiden's Rookie Fan Site</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1 class="neon">Jaiden's Rookie Fan Site</h1>
+    <p class="subtitle">Everything I love in one place</p>
+</header>
+
+<!-- Background Music -->
+<audio id="bgm" autoplay>
+    <source src="daddy_cop.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    document.addEventListener("click", () => {
+        document.getElementById("bgm").play();
+    }, { once: true });
+</script>
+
+<!-- About Me -->
+<section class="about">
+    <h2 class="neon-small">About Me</h2>
+    <p>
+        I'm Jaiden. I love The Rookie, coding, music, and making cool stuff.
+        This site is where I put everything I'm learning and everything I enjoy.
+    </p>
+</section>
+
+<!-- Follow Me Section -->
+<section class="socials">
+    <h2 class="neon-small">Follow Me</h2>
+
+    <div class="social-link">
+        <span class="icon">🎵</span>
+        <a href="https://www.tiktok.com/@the_rookie_fan0811" target="_blank">
+            TikTok: @the_rookie_fan0811
+        </a>
+    </div>
+</section>
+
+<!-- The Rookie Section -->
+<section class="rookie">
+    <h2 class="neon-small">The Rookie</h2>
+    <p>
+        The Rookie is one of my favorite shows. Here are my top two characters:
+    </p>
+
+    <div class="character">
+        <h3 class="neon-small">John Nolan</h3>
+        <img src="john.jpg" class="char-img">
+        <p>
+            Nolan is the oldest rookie in the LAPD. He's determined, brave,
+            and always trying to do the right thing.
+        </p>
+    </div>
+
+    <div class="character">
+        <h3 class="neon-small">Angela Lopez</h3>
+        <img src="angela.jpg" class="char-img">
+        <p>
+            Lopez is a badass detective with a strong personality. Smart,
+            tough, and iconic — one of the best characters in the show.
+        </p>
+    </div>
+</section>
+
+<!-- Stickman Welcome Animation -->
+<section class="game">
+    <h2 class="neon-small">Welcome Animation</h2>
+    <canvas id="fightCanvas" width="350" height="300"></canvas>
+</section>
+
+<script>
+const canvas = document.getElementById("fightCanvas");
+const ctx = canvas.getContext("2d");
+
+let t = 0;
+
+// Draw stickman with walking legs
+function drawStickman(x, y, step, holdingSign) {
+    ctx.strokeStyle = "#c77dff";
+    ctx.lineWidth = 6;
+
+    // Head
+    ctx.beginPath();
+    ctx.arc(x, y, 18, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Body
+    ctx.beginPath();
+    ctx.moveTo(x, y + 18);
+    ctx.lineTo(x, y + 70);
+    ctx.stroke();
+
+    // Walking legs
+    let leftLeg = 15 * Math.sin(step);
+    let rightLeg = 15 * Math.sin(step + Math.PI);
+
+    ctx.beginPath();
+    ctx.moveTo(x, y + 70);
+    ctx.lineTo(x - 20, y + 110 + leftLeg);
+    ctx.moveTo(x, y + 70);
+    ctx.lineTo(x + 20, y + 110 + rightLeg);
+    ctx.stroke();
+
+    // Arms
+    if (holdingSign) {
+        // Both arms up holding sign
+        ctx.beginPath();
+        ctx.moveTo(x, y + 35);
+        ctx.lineTo(x - 25, y - 10);
+        ctx.moveTo(x, y + 35);
+        ctx.lineTo(x + 25, y - 10);
+        ctx.stroke();
+
+        // Sign
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(x - 60, y - 80, 120, 50);
+
+        ctx.strokeStyle = "#c77dff";
+        ctx.strokeRect(x - 60, y - 80, 120, 50);
+
+        ctx.fillStyle = "#000000";
+        ctx.font = "20px Arial";
+        ctx.fillText("WELCOME", x - 50, y - 50);
+    } else {
+        // Normal walking arms
+        let leftArm = 10 * Math.sin(step + Math.PI);
+        let rightArm = 10 * Math.sin(step);
+
+        ctx.beginPath();
+        ctx.moveTo(x, y + 35);
+        ctx.lineTo(x - 25, y + 40 + leftArm);
+        ctx.moveTo(x, y + 35);
+        ctx.lineTo(x + 25, y + 40 + rightArm);
+        ctx.stroke();
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Stickman walks in for first 4 seconds
+    let walkInTime = Math.min(t * 0.5, 150);
+
+    // After walking in, he stops and holds the sign
+    let holdingSign = walkInTime >= 150;
+
+    // Step cycle for walking animation
+    let step = t * 0.15;
+
+    drawStickman(walkInTime, 160, step, holdingSign);
+
+    t++;
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
